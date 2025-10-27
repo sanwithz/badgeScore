@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Simple transition for tabs */
+    .tab-btn {
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- 
+    Main container
+    - max-w-lg centers the content on larger screens, simulating a mobile view.
+    - min-h-screen ensures it fills the viewport height.
+    - pb-20 adds padding at the bottom so content isn't hidden by the fixed nav.
+  -->
+  <div class="max-w-lg mx-auto min-h-screen bg-gray-100 relative pb-20 shadow-lg">
+    
+    <!-- 
+      Header Section
+      - rounded-b-3xl for the nice curve.
+      - pb-20 creates space for the stats card to overlap.
+    -->
+    <header class="bg-purple-700 text-white rounded-b-3xl relative p-6 pb-20">
+      <div class="flex justify-between items-center">
+        <button class="text-white p-2 rounded-full hover:bg-purple-600 transition-colors" aria-label="Go back" id="back-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button class="text-white p-2 rounded-full hover:bg-purple-600 transition-colors" aria-label="Settings" id="settings-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-col items-center mt-4">
+        <div class="relative">
+          <img 
+            class="w-24 h-24 rounded-full border-4 border-white shadow-md" 
+            src="https://placehold.co/100x100/E9D5FF/7C3AED?text=User" 
+            alt="Avatar" 
+            onerror="this.src='https://placehold.co/100x100/E9D5FF/7C3AED?text=User'; this.onerror=null;"
+          />
+          <img 
+            class="absolute bottom-1 right-1 w-6 h-6 rounded-full border-2 border-white" 
+            src="https://placehold.co/24x24/FFFFFF/333333?text=IN" 
+            alt="Flag"
+            onerror="this.src='https://placehold.co/24x24/FFFFFF/333333?text=:)'; this.onerror=null;"
+          />
+        </div>
+        <h2 class="mt-3 text-2xl font-bold">Madelyn Dias</h2>
+      </div>
+    </header>
+
+    <!-- 
+      Stats Card
+      - 'absolute' and '-bottom-12' pull it up to overlap the header and content.
+      - 'left-6 right-6' gives it horizontal padding.
+    -->
+    <div class="relative">
+      <div class="absolute -top-14 left-6 right-6 bg-white rounded-2xl shadow-lg p-4 flex justify-around text-center">
+        <div>
+          <p class="text-gray-900 font-bold text-xl">590</p>
+          <p class="text-gray-500 text-sm">Points</p>
+        </div>
+        <div>
+          <p class="text-gray-900 font-bold text-xl">#1,438</p>
+          <p class="text-gray-500 text-sm">World Rank</p>
+        </div>
+        <div>
+          <p class="text-gray-900 font-bold text-xl">#56</p>
+          <p class="text-gray-500 text-sm">Local Rank</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+      Main Content Area
+      - pt-20 gives space for the overlapping stats card above it.
+    -->
+    <main class="pt-20">
+      
+      <!-- Modern Pill-style Tabs -->
+      <div class="px-6">
+        <div class="flex justify-between items-center bg-gray-200 rounded-full p-1" id="tabs-container">
+          <button class="tab-btn flex-1 px-3 py-2 rounded-full text-sm font-medium text-gray-500" data-tab="badge">Badge</button>
+          <button class="tab-btn flex-1 px-3 py-2 rounded-full text-sm font-medium text-gray-500" data-tab="stats">Stats</button>
+          <button class="tab-btn flex-1 px-3 py-2 rounded-full text-sm font-semibold text-purple-700 bg-white shadow-sm" data-tab="details">Details</button>
+        </div>
+      </div>
+
+      <!-- Content sections for tabs (optional, for demonstration) -->
+      <div id="tab-content" class="px-6 mt-6">
+        <div id="badge-content" class="hidden">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Badges</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            
+            <!-- Badge Item 1 -->
+            <div class="bg-white p-4 rounded-2xl shadow-md flex flex-col items-center text-center transition-all hover:shadow-lg">
+              <div class="p-3 bg-green-100 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <h4 class="font-semibold text-gray-800 mt-2 text-sm">5 Wins Streak</h4>
+              <p class="text-xs text-gray-500 mt-1">Awarded for winning 5 matches in a row.</p>
+            </div>
+
+            <!-- Badge Item 2 -->
+            <div class="bg-white p-4 rounded-2xl shadow-md flex flex-col items-center text-center transition-all hover:shadow-lg">
+              <div class="p-3 bg-blue-100 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <h4 class="font-semibold text-gray-800 mt-2 text-sm">Perfectionist</h4>
+              <p class="text-xs text-gray-500 mt-1">Win a match without losing a single point.</p>
+            </div>
+
+            <!-- Badge Item 3 -->
+            <div class="bg-white p-4 rounded-2xl shadow-md flex flex-col items-center text-center transition-all hover:shadow-lg">
+              <div class="p-3 bg-yellow-100 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </div>
+              <h4 class="font-semibold text-gray-800 mt-2 text-sm">Rising Star</h4>
+              <p class="text-xs text-gray-500 mt-1">Reach the top 100 in local rank.</p>
+            </div>
+            
+            <!-- Badge Item 4 (Locked) -->
+            <div class="bg-gray-50 p-4 rounded-2xl shadow-inner flex flex-col items-center text-center opacity-70">
+              <div class="p-3 bg-gray-200 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h4 class="font-semibold text-gray-600 mt-2 text-sm">Veteran</h4>
+              <p class="text-xs text-gray-500 mt-1">Play 100 total matches.</p>
+            </div>
+
+          </div>
+        </div>
+        <div id="stats-content" class="hidden">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Statistics</h3>
+          <div class="bg-white rounded-2xl shadow-md p-4 space-y-4">
+            
+            <!-- Stat Item 1 -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium text-gray-700">Win Rate</span>
+                <span class="font-semibold text-purple-600">68%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-purple-600 h-2 rounded-full" style="width: 68%"></div>
+              </div>
+            </div>
+
+            <!-- Stat Item 2 -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium text-gray-700">Total Matches</span>
+                <span class="font-semibold text-gray-800">82</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-gray-400 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Stat Item 3 -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium text-gray-700">Current Streak</span>
+                <span class="font-semibold text-green-600">+3 Wins</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 60%"></div>
+              </div>
+              <p class="text-xs text-gray-500">Next badge at 5 wins</p>
+            </div>
+            
+            <!-- Stat Item 4 -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium text-gray-700">Points to Next Rank</span>
+                <span class="font-semibold text-gray-800">110 QP</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-yellow-500 h-2 rounded-full" style="width: 45%"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        
+        <!-- Recent Matches (Details Content) -->
+        <div id="details-content">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-gray-900">Recent matches</h3>
+            <select class="text-sm bg-white border border-gray-200 rounded-md px-2 py-1 text-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <option>Monthly</option>
+              <option>Weekly</option>
+              <option>Daily</option>
+            </select>
+          </div>
+
+          <!-- Match List -->
+          <div class="space-y-4">
+            <!-- Match 1 -->
+            <div class="bg-white rounded-2xl shadow-md p-4 flex items-center justify-between transition-all hover:shadow-lg">
+              <div class="flex items-center space-x-3">
+                <div class="relative flex-shrink-0">
+                  <img 
+                    class="w-12 h-12 rounded-full" 
+                    src="https://placehold.co/48x48/E9D5FF/7C3AED?text=User" 
+                    alt="Madelyn Dias Avatar"
+                    onerror="this.src='https://placehold.co/48x48/E9D5FF/7C3AED?text=User'; this.onerror=null;"
+                  />
+                  <img 
+                    class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-white" 
+                    src="https://placehold.co/20x20/FFFFFF/333333?text=IN" 
+                    alt="India Flag"
+                    onerror="this.src='https://placehold.co/20x20/FFFFFF/333333?text=:)'; this.onerror=null;"
+                  />
+                </div>
+                <span class="mx-2 text-sm font-semibold text-gray-400">vs</span>
+                <div class="relative flex-shrink-0">
+                  <img 
+                    class="w-12 h-12 rounded-full" 
+                    src="https://placehold.co/48x48/CCEAFB/0B7BCB?text=P2" 
+                    alt="Opponent Avatar"
+                    onerror="this.src='https://placehold.co/48x48/E9D5FF/7C3AED?text=User'; this.onerror=null;"
+                  />
+                  <img 
+                    class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-white" 
+                    src="https://placehold.co/20x20/FFFFFF/333333?text=NO" 
+                    alt="Norway Flag"
+                    onerror="this.src='https://placehold.co/20x20/FFFFFF/333333?text=:)'; this.onerror=null;"
+                  />
+                </div>
+              </div>
+              <div class="text-green-600 font-semibold bg-green-100 rounded-full px-3 py-1 text-sm">+100 QP</div>
+            </div>
+
+            <!-- Match 2 -->
+            <div class="bg-white rounded-2xl shadow-md p-4 flex items-center justify-between transition-all hover:shadow-lg">
+              <div class="flex items-center space-x-3">
+                <div class="relative flex-shrink-0">
+                  <img 
+                    class="w-12 h-12 rounded-full" 
+                    src="https://placehold.co/48x48/E9D5FF/7C3AED?text=User" 
+                    alt="Madelyn Dias Avatar"
+                    onerror="this.src='https://placehold.co/48x48/E9D5FF/7C3AED?text=User'; this.onerror=null;"
+                  />
+                  <img 
+                    class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-white" 
+                    src="https://placehold.co/20x20/FFFFFF/333333?text=IN" 
+                    alt="India Flag"
+                    onerror="this.src='https://placehold.co/20x20/FFFFFF/333333?text=:)'; this.onerror=null;"
+                  />
+                </div>
+                <span class="mx-2 text-sm font-semibold text-gray-400">vs</span>
+                <div class="relative flex-shrink-0">
+                  <img 
+                    class="w-12 h-12 rounded-full" 
+                    src="https://placehold.co/48x48/FEEAEE/E32A44?text=P3" 
+                    alt="Opponent Avatar"
+                    onerror="this.src='https://placehold.co/48x48/E9D5FF/7C3AED?text=User'; this.onerror=null;"
+                  />
+                  <img 
+                    class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-white" 
+                    src="https://placehold.co/20x20/FFFFFF/333333?text=ID" 
+                    alt="Indonesia Flag"
+                    onerror="this.src='https://placehold.co/20x20/FFFFFF/333333?text=:)'; this.onerror=null;"
+                  />
+                </div>
+              </div>
+              <div class="text-red-600 font-semibold bg-red-100 rounded-full px-3 py-1 text-sm">-50 QP</div>
+            </div>
+
+            <!-- Add more matches as needed -->
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 
+      Bottom Navigation
+      - 'fixed' keeps it at the bottom.
+      - 'shadow-inner' gives it a subtle top shadow.
+    -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white flex justify-around items-center h-16 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-2xl">
+      <button class="text-gray-400 hover:text-purple-600 transition-colors" aria-label="Activity" id="activity-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h4l3 9 4-18 3 9h4" />
+        </svg>
+      </button>
+      
+      <button class="bg-purple-600 text-white w-14 h-14 flex items-center justify-center text-3xl font-light rounded-full -mt-8 shadow-lg shadow-purple-300 hover:bg-purple-700 transition-all" aria-label="Add new match" id="add-btn">
+        +
+      </button>
+      
+      <button class="text-purple-600" aria-label="Profile" id="profile-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    // Wait for the DOM to be fully loaded before running scripts
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // --- Tab Functionality ---
+      const tabsContainer = document.getElementById('tabs-container');
+      const tabButtons = tabsContainer.querySelectorAll('.tab-btn');
+      const tabContents = {
+        badge: document.getElementById('badge-content'),
+        stats: document.getElementById('stats-content'),
+        details: document.getElementById('details-content'),
+      };
+
+      tabsContainer.addEventListener('click', (event) => {
+        const clickedTab = event.target.closest('.tab-btn');
+        if (!clickedTab) return; // Exit if the click wasn't on a button
+
+        const tabName = clickedTab.dataset.tab;
+
+        // Reset all tabs to inactive state
+        tabButtons.forEach(btn => {
+          btn.classList.remove('text-purple-700', 'bg-white', 'shadow-sm', 'font-semibold');
+          btn.classList.add('text-gray-500', 'font-medium');
+        });
+
+        // Set the clicked tab to active state
+        clickedTab.classList.add('text-purple-700', 'bg-white', 'shadow-sm', 'font-semibold');
+        clickedTab.classList.remove('text-gray-500', 'font-medium');
+
+        // --- Show/Hide Tab Content ---
+        // Hide all content sections
+        Object.values(tabContents).forEach(content => {
+          if(content) content.classList.add('hidden');
+        });
+        
+        // Show the active content section
+        if (tabContents[tabName]) {
+          tabContents[tabName].classList.remove('hidden');
+        }
+
+        console.log(`Switched to ${tabName} tab`);
+      });
+
+      // --- Button Click Listeners (Logging to console) ---
+      
+      const logClick = (buttonName) => {
+        console.log(`${buttonName} button clicked`);
+      };
+
+      document.getElementById('back-btn').addEventListener('click', () => logClick('Go back'));
+      document.getElementById('settings-btn').addEventListener('click', () => logClick('Settings'));
+      document.getElementById('activity-btn').addEventListener('click', () => logClick('Activity'));
+      document.getElementById('add-btn').addEventListener('click', () => logClick('Add new match'));
+      document.getElementById('profile-btn').addEventListener('click', () => logClick('Profile'));
+
+      // Also log clicks on the dropdown
+      document.querySelector('select').addEventListener('change', (event) => {
+        console.log(`Filter changed to: ${event.target.value}`);
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
